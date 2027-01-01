@@ -15,16 +15,6 @@ The goal is to minimize resolutions and remove them when no longer needed.
 - **Can be removed when**: `css-minimizer-webpack-plugin` (direct dep, 3.x still `^6.0.0`; 8.x uses `^7.0.3` but needs Node >= 20.9) and `@rollup/plugin-terser` (0.4.x via `shaka-player-react`, 1.0.0 uses `^7.0.3`) both admit `^7`. `terser-webpack-plugin` 5.6.x no longer depends on `serialize-javascript` at all (checked 2026-09-22).
 - **Last updated**: 2026-11-04
 
-### glob@npm:^13.0.0
-
-- **Forced version**: `14.0.3` (only the `^13.0.0` selector; legacy `glob@7` is unchanged)
-- **Reason**: [GHSA-3g3m-2fjr-6pw4](https://github.com/advisories/GHSA-3g3m-2fjr-6pw4), AbortSignal cancellation bypass during filesystem traversal.
-- **Parent packages**: `cacache@20.0.3`, via `make-fetch-happen`.
-- **Original selector**: `^13.0.0`
-- **Date added**: 2026-11-04
-- **Can be removed when**: `cacache` admits a patched `glob` release (`>=14.0.2`).
-- **Verification**: Temporary-cache write, listing, and content verification passed with the override.
-
 ### uuid
 
 - **Forced version**: `11.1.1`
@@ -36,18 +26,4 @@ The goal is to minimize resolutions and remove them when no longer needed.
 
 ## Waiting for Upstream Fix
 
-### deepmerge
-
-- **Vulnerability**: [GHSA-gcqx-w48m-w2h4](https://github.com/advisories/GHSA-gcqx-w48m-w2h4), prototype poisoning; low severity, affects `>=4.2.0 <=4.3.1`.
-- **Blocked by**: No patched release is published; latest is `4.3.1`. Used by Jest, Rollup plugins, `@svgr/plugin-svgo`, and `fork-ts-checker-webpack-plugin`.
-- **Date**: 2026-11-04
-- **Decision**: Wait for upstream; keep [Dependabot #227](https://github.com/Axinom/mosaic-frontend-samples/security/dependabot/227) open.
-- **Check again when**: A patched release is published and the affected parents can consume it.
-
-### minimatch
-
-- **Vulnerability**: [GHSA-g3hv-75wg-m249](https://github.com/advisories/GHSA-g3hv-75wg-m249), globparts amplification DoS; moderate severity, affects `<11.0.1`.
-- **Blocked by**: Legacy consumers still require `3.x` or `5.x`, including ESLint and its plugins, `glob@7`, `filelist`, and `test-exclude`. Latest ESLint and filelist also do not yet admit `11.x`.
-- **Date**: 2026-11-04
-- **Attempted fix**: A user-approved global `11.0.1` override broke `test-exclude.shouldInstrument()` with `TypeError: minimatch is not a function`. Removed the incompatible override; coverage source selection passed afterward.
-- **Check again when**: Patched legacy releases become available, or all affected parents migrate to the `11.x` API.
+None. (2026-12-01: removed `deepmerge`, whose advisory GHSA-gcqx-w48m-w2h4 was withdrawn on 2026-11-16, and `minimatch`, whose advisory GHSA-g3hv-75wg-m249 now only covers `>=7.0.0 <11.0.1`, a range no locked copy falls into.)
